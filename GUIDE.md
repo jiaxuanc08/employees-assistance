@@ -30,6 +30,12 @@ Employee's Assistance now has its own icon on your desktop and in the Start menu
 - **Updates itself:** whenever it's opened with internet, it loads the newest version. Nothing needs to be downloaded again.
 - **To uninstall:** open the app, click the **⋯** menu at the top right, and choose **Uninstall**. Or remove it in Windows **Settings → Apps**.
 
+### On a phone or tablet
+- **Android (Chrome):** open the link, tap **⬇ Install app**, or use the **⋮** menu → **Install app** / **Add to Home screen**.
+- **iPhone / iPad (Safari):** open the link, tap the **Share** button (square with an arrow), then **Add to Home Screen** → **Add**. The app shows this tip at the top the first time.
+
+On a phone, the rating buttons show numbers only, with a key underneath. PDFs can be picked from the phone's Files app, email attachments or Google Drive.
+
 > The downloaded single file (`Employees-Assistance.html`) also works offline, but it does **not** update itself. The installed app is the better choice for staff.
 
 ## How to use it (5 steps)
