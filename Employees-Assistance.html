@@ -6,6 +6,7 @@
 <title>Employee's Assistance – Fair Performance Evaluation</title>
 <meta name="claude:search" content="A performance evaluation tool that reads an employee list, evaluation criteria and handbook or SOP rules from PDF files. Managers score each employee from 1 to 5 with written evidence linked to SOP rules, and the app flags inconsistent ratings between evaluators before producing a downloadable PDF of results. Also known as an appraisal assistant or performance review calibration tool.">
 
+<meta name="theme-color" content="#4f5bd5">
 <style>
 :root{
   --ink:#1f2340; --muted:#646a8a; --line:#e3e5f2; --bg:#f6f5fb; --card:#fff;
@@ -591,7 +592,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       <p>Same rules, same scale, same evidence standard — for every employee.</p>
     </div>
   </div>
-  <button class="btn ghost small" id="btnClear" title="Delete all data stored by this app on this computer">Clear all data</button>
+  <div class="row">
+    <button class="btn small" id="btnInstall" hidden title="Install Employee's Assistance on this computer">⬇ Install app</button>
+    <button class="btn ghost small" id="btnClear" title="Delete all data stored by this app on this computer">Clear all data</button>
+  </div>
 </header>
 
 <nav class="steps" id="steps" aria-label="Steps"></nav>
@@ -1418,6 +1422,20 @@ window.EA_DEMO = {
     try { localStorage.removeItem(STORE); } catch (e) { /* storage blocked */ } state = blank(); ui = { step: 0, selected: null, files: { emp: null, crit: null, sop: null }, parseMsgs: [] }; render(); toast('All data cleared.');
   };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#modalBg').hidden) $('#modalCancel').click(); });
+
+  // ---------- installable app (website only; not in the offline file or on claude.ai) ----------
+  const installable = /^https?:$/.test(location.protocol) && !window.claude && 'serviceWorker' in navigator && !!document.querySelector('link[rel="manifest"]');
+  if (installable) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* app still works without it */ });
+    let deferred = null; const ib = $('#btnInstall');
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; ib.hidden = false; });
+    ib.onclick = async () => {
+      if (!deferred) return; deferred.prompt();
+      const choice = await deferred.userChoice; deferred = null; ib.hidden = true;
+      toast(choice.outcome === 'accepted' ? 'Installed! Find "Employee\'s Assistance" on your desktop or Start menu.' : 'Install cancelled. You can install later from this button or the browser menu.');
+    };
+    window.addEventListener('appinstalled', () => { ib.hidden = true; });
+  }
 
   // exposed for testing
   window.EA = { get state() { return state; }, buildPdf, loadSampleEvaluations, computeFlags, overall, completed, pdfName };

@@ -14,8 +14,9 @@ It runs entirely in the browser. No server, login or internet connection is need
 
 ## Try it
 
-- **Online:** open the GitHub Pages link for this repository (Settings → Pages), then click **Try with demo data**.
-- **Offline:** download `Employees-Assistance.html` and double-click it. This single file contains the whole app.
+- **Online:** https://jiaxuanc08.github.io/employees-assistance/ (click **Try with demo data**).
+- **Install (recommended):** open the link in Edge or Chrome and click **⬇ Install app**. It gets its own desktop icon and window, works offline, and updates itself automatically.
+- **Single file:** download `Employees-Assistance.html` and double-click it. It works offline but does not update itself.
 
 ## Input files (PDF, text-based, not scanned)
 
@@ -38,6 +39,7 @@ Practice files are in [`demo-data/`](demo-data). A sample output is in [`sample-
 |---|---|
 | `index.html`, `app.css`, `app.js`, `demo.js` | Source code (plain HTML/CSS/JavaScript, no build step) |
 | `lib/` | Bundled third-party libraries |
+| `manifest.webmanifest`, `sw.js`, `icons/` | Make the website installable (PWA). `sw.js` serves the newest version when online and the cached copy when offline. |
 | `build-single-file.js` | `node build-single-file.js` rebuilds `Employees-Assistance.html` |
 
 Data is stored in the browser's `localStorage` only. The app supports, but does not replace, the judgement of managers and HR.

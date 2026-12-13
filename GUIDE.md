@@ -19,6 +19,19 @@
 
 ---
 
+## Install it on your computer (recommended)
+
+1. Open **https://jiaxuanc08.github.io/employees-assistance/** in **Microsoft Edge** or **Google Chrome**.
+2. Click **⬇ Install app** at the top right of the app. Or use the install icon at the right of the address bar.
+3. Click **Install** to confirm.
+
+Employee's Assistance now has its own icon on your desktop and in the Start menu, and it opens in its own window.
+- **Works offline:** after the first install, it opens without internet.
+- **Updates itself:** whenever it's opened with internet, it loads the newest version. Nothing needs to be downloaded again.
+- **To uninstall:** open the app, click the **⋯** menu at the top right, and choose **Uninstall**. Or remove it in Windows **Settings → Apps**.
+
+> The downloaded single file (`Employees-Assistance.html`) also works offline, but it does **not** update itself. The installed app is the better choice for staff.
+
 ## How to use it (5 steps)
 
 1. **Open** `Employees-Assistance.html` by double-clicking it (Chrome or Edge recommended).
@@ -64,3 +77,4 @@ Flags are **prompts for review**, not automatic changes. The final decision stay
 | `sample-output/Evaluation-Results_SAMPLE.pdf` | Example of the final downloadable result |
 | `TEST-RUN.md` | Proof that the app works and solves the pain point |
 | `index.html`, `app.js`, `app.css`, `demo.js`, `lib/` | Source files. If you edit them, run `node build-single-file.js` to rebuild the single file. |
+| `manifest.webmanifest`, `sw.js`, `icons/` | Make the website installable and usable offline |

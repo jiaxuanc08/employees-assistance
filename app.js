@@ -697,6 +697,20 @@
   };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#modalBg').hidden) $('#modalCancel').click(); });
 
+  // ---------- installable app (website only; not in the offline file or on claude.ai) ----------
+  const installable = /^https?:$/.test(location.protocol) && !window.claude && 'serviceWorker' in navigator && !!document.querySelector('link[rel="manifest"]');
+  if (installable) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* app still works without it */ });
+    let deferred = null; const ib = $('#btnInstall');
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; ib.hidden = false; });
+    ib.onclick = async () => {
+      if (!deferred) return; deferred.prompt();
+      const choice = await deferred.userChoice; deferred = null; ib.hidden = true;
+      toast(choice.outcome === 'accepted' ? 'Installed! Find "Employee\'s Assistance" on your desktop or Start menu.' : 'Install cancelled. You can install later from this button or the browser menu.');
+    };
+    window.addEventListener('appinstalled', () => { ib.hidden = true; });
+  }
+
   // exposed for testing
   window.EA = { get state() { return state; }, buildPdf, loadSampleEvaluations, computeFlags, overall, completed, pdfName };
   render();

@@ -6,6 +6,12 @@
 <title>Employee's Assistance – Fair Performance Evaluation</title>
 <meta name="claude:search" content="A performance evaluation tool that reads an employee list, evaluation criteria and handbook or SOP rules from PDF files. Managers score each employee from 1 to 5 with written evidence linked to SOP rules, and the app flags inconsistent ratings between evaluators before producing a downloadable PDF of results. Also known as an appraisal assistant or performance review calibration tool.">
 
+<!--pwa-start-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<!--pwa-end-->
+<meta name="theme-color" content="#4f5bd5">
 <link rel="stylesheet" href="app.css">
 <script src="lib/pdf.min.js"></script>
 <script src="lib/pdf.worker.min.js"></script>
@@ -21,7 +27,10 @@
       <p>Same rules, same scale, same evidence standard — for every employee.</p>
     </div>
   </div>
-  <button class="btn ghost small" id="btnClear" title="Delete all data stored by this app on this computer">Clear all data</button>
+  <div class="row">
+    <button class="btn small" id="btnInstall" hidden title="Install Employee's Assistance on this computer">⬇ Install app</button>
+    <button class="btn ghost small" id="btnClear" title="Delete all data stored by this app on this computer">Clear all data</button>
+  </div>
 </header>
 
 <nav class="steps" id="steps" aria-label="Steps"></nav>
