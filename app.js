@@ -480,7 +480,8 @@
         return `<div class="crit ${chk.errs[c.id] ? 'err' : ''}" data-c="${esc(c.id)}">
           <div class="head"><h4>${esc(c.id)} · ${esc(c.name)}</h4><span class="w">Weight ${esc(c.weight)}%</span></div>
           <div class="hint">${esc(c.description)}</div>
-          <div class="scale">${SCALE.map((x) => `<button class="s${x.v} ${s.score === x.v ? 'on' : ''}" data-v="${x.v}" title="${esc(x.hint)}"><b>${x.v}</b>${x.label}</button>`).join('')}</div>
+          <div class="scale">${SCALE.map((x) => `<button class="s${x.v} ${s.score === x.v ? 'on' : ''}" data-v="${x.v}" title="${esc(x.hint)}"><b>${x.v}</b><span class="lb">${x.label}</span></button>`).join('')}</div>
+          <div class="scale-key">1 Unsatisfactory · 2 Needs Improvement · 3 Meets · 4 Exceeds · 5 Outstanding${s.score ? ` — <b>selected: ${s.score} ${SCALE[s.score - 1].label}</b>` : ''}</div>
           <textarea class="ev" placeholder="Evidence: what did the employee actually do? Use facts, numbers and dates (e.g. 'Achieved 118% of target', '3 late arrivals in June')." aria-label="Evidence for ${esc(c.name)}">${esc(s.evidence || '')}</textarea>
           <div class="hint" style="margin-top:6px">Related handbook / SOP rules — tick the ones this evidence relates to${s.score && (s.score <= 2 || s.score === 5) ? ' <b>(required for this score)</b>' : ''}:</div>
           <div class="refs">${rules.map((r) => `<label class="${(s.refs || []).includes(r.id) ? 'on' : ''}" title="${esc(r.text)}"><input type="checkbox" value="${esc(r.id)}" ${(s.refs || []).includes(r.id) ? 'checked' : ''}>${esc(r.id)} ${esc(r.text.length > 70 ? r.text.slice(0, 68) + '…' : r.text)}</label>`).join('')}
@@ -709,6 +710,14 @@
       toast(choice.outcome === 'accepted' ? 'Installed! Find "Employee\'s Assistance" on your desktop or Start menu.' : 'Install cancelled. You can install later from this button or the browser menu.');
     };
     window.addEventListener('appinstalled', () => { ib.hidden = true; });
+    // iPhone/iPad never offer an install prompt: show how to add it to the Home Screen instead.
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    let hintOff = false; try { hintOff = localStorage.getItem('ea_ios_hint_off') === '1'; } catch (e) { /* ignore */ }
+    if (ios && !standalone && !hintOff) {
+      $('#iosHint').hidden = false;
+      $('#iosHintClose').onclick = () => { $('#iosHint').hidden = true; try { localStorage.setItem('ea_ios_hint_off', '1'); } catch (e) { /* ignore */ } };
+    }
   }
 
   // exposed for testing

@@ -108,4 +108,27 @@ label.fl{display:block;font-size:.82rem;color:var(--muted);margin-bottom:3px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;z-index:60;font-size:.92rem}
 .toast[hidden]{display:none}
 .foot{text-align:center;color:var(--muted);font-size:.8rem;padding:0 20px 26px}
+/* phone layout */
+.logo{flex:none}
+.layout>*{min-width:0}
+.scale{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scale-key{display:none;font-size:.78rem;color:var(--muted);margin:-4px 0 8px}
+.refs label{white-space:normal;overflow-wrap:anywhere}
+.ios-hint{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:12px 28px 0;font-size:.9rem;display:flex;gap:10px;align-items:center}
+.ios-hint[hidden]{display:none}
+@media (max-width:620px){
+  .top{padding:14px}
+  .brand p{display:none}
+  .brand h1{font-size:1.15rem}
+  .logo{width:38px;height:38px;font-size:.95rem}
+  .step{padding:7px 11px;font-size:.85rem}
+  .card{padding:16px 14px}
+  .emplist{max-height:240px;overflow-y:auto}
+  .scale{gap:4px}
+  .scale button{padding:10px 2px;min-height:44px}
+  .scale button .lb{display:none}
+  .scale-key{display:block}
+  .ios-hint{margin:10px 14px 0}
+  input.f,select.f,textarea.ev,table.t input{font-size:16px}
+}
 .pill{display:inline-block;background:var(--brandSoft);color:var(--brand);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600}
