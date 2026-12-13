@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee's Assistance – Fair Performance Evaluation</title>
+<meta name="claude:search" content="A performance evaluation tool that reads an employee list, evaluation criteria and handbook or SOP rules from PDF files. Managers score each employee from 1 to 5 with written evidence linked to SOP rules, and the app flags inconsistent ratings between evaluators before producing a downloadable PDF of results. Also known as an appraisal assistant or performance review calibration tool.">
+
+<link rel="stylesheet" href="app.css">
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf.worker.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">EA</div>
+    <div>
+      <h1>Employee's Assistance</h1>
+      <p>Same rules, same scale, same evidence standard — for every employee.</p>
+    </div>
+  </div>
+  <button class="btn ghost small" id="btnClear" title="Delete all data stored by this app on this computer">Clear all data</button>
+</header>
+
+<nav class="steps" id="steps" aria-label="Steps"></nav>
+
+<main id="main"></main>
+
+<footer class="foot">
+  Runs entirely in your browser. Your files and evaluations stay on this computer (saved in this browser only).
+  The app supports the manager's judgement; the final rating decision remains with the manager and HR.
+</footer>
+
+<div class="modal-bg" id="modalBg" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modalCancel">Cancel</button>
+      <button class="btn" id="modalOk">OK</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
